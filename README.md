@@ -6,6 +6,12 @@
 
 I'm a final-year Electronics and Communication Engineering student at the Faculty of Technology, University of Delhi, specialising in VLSI design. I built this Kotlin app to make it easy to explore my projects, inspect circuit diagrams and simulation results, and save my CV on an Android phone.
 
+## App screenshots
+
+| Home | Projects | Certificates | Dark mode |
+| :---: | :---: | :---: | :---: |
+| [![Home in light mode](https://github.com/user-attachments/assets/400e8b49-746a-480b-9341-763fcec71653)](https://github.com/user-attachments/assets/400e8b49-746a-480b-9341-763fcec71653) | [![Project filters and UART chip layout](https://github.com/user-attachments/assets/2c7b456b-1fea-4d4f-9218-f5cffeff0a2a)](https://github.com/user-attachments/assets/2c7b456b-1fea-4d4f-9218-f5cffeff0a2a) | [![ISWDP and VLSI training certificates](https://github.com/user-attachments/assets/1ea8e028-6241-42e7-8a56-81fa7c551a8d)](https://github.com/user-attachments/assets/1ea8e028-6241-42e7-8a56-81fa7c551a8d) | [![Home in dark mode](https://github.com/user-attachments/assets/4200f273-092c-4a36-9302-1cd60507cdf2)](https://github.com/user-attachments/assets/4200f273-092c-4a36-9302-1cd60507cdf2) |
+
 ## Selected engineering work
 
 Three of the [nine project case studies](https://shivam-du.github.io/index.html#work) show how I approach design and verification at different scales.
