@@ -1,105 +1,58 @@
-## Android 1.0.1 · Startup update
+# Shivam Chaurasiya · Android Portfolio
 
-Install this test APK over the 1.0.0 test build by tapping Update. The window controls now initialize after the content view. A recovery screen displays the failing stage and offers a browser shortcut if initialization throws an exception. This update has not been tested on a physical phone. The original website is unchanged.
+[![Build Android APK](https://github.com/shivam-du/shivam-portfolio-app/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/shivam-du/shivam-portfolio-app/actions/workflows/android.yml)
 
-# Shivam Portfolio · Android
+[Explore my portfolio](https://shivam-du.github.io/) · [Download my CV](https://shivam-du.github.io/assets/Shivam-Chaurasiya-CV.pdf) · [Connect on LinkedIn](https://www.linkedin.com/in/shivamchaurasiyadu/)
 
-A separate native Kotlin Android application for [Shivam Chaurasiya's engineering portfolio](https://shivam-du.github.io/). The original website is loaded live using Android WebView. This project does not require edits to the public portfolio or its repository.
+I'm a final-year Electronics and Communication Engineering student at the Faculty of Technology, University of Delhi, specialising in VLSI design. I built this Kotlin app to make it easy to explore my projects, inspect circuit diagrams and simulation results, and save my CV on an Android phone.
 
-## Features
+## Selected engineering work
 
-- Cream-and-forest brand palette based on the existing website, with an adaptive SC launcher icon and Android 12+ launch splash.
-- Native bottom navigation: Home, Projects, Certificates, CV, More.
-- In-app portfolio pages, project case studies, credentials and existing website interactions.
-- About, Experience, Contact, refresh, native share and open-in-browser actions.
-- Direct PDF download via Android DownloadManager to the device's Downloads folder.
-- External GitHub, LinkedIn, email and phone links handled by appropriate external apps.
-- Loading indicator, offline/error message and retry; Android back navigates in WebView history.
-- HTTPS-only embedded portfolio, restricted local file access, no custom native JavaScript bridge, no extra app analytics. The website's existing consent and analytics logic still runs in the WebView.
+Three of the [nine project case studies](https://shivam-du.github.io/index.html#work) show how I approach design and verification at different scales.
 
-## Install the APK
+| Project | What I worked on |
+| --- | --- |
+| [UART transceiver · RTL to GDSII](https://shivam-du.github.io/projects/01-uart-rtl-to-gdsii.html) | Designed a modular UART in Verilog and took it through synthesis, placement and routing to a verified GDSII layout using OpenLane 2 and SKY130A. |
+| [Chaotic systems for secure communication](https://shivam-du.github.io/projects/02-chaotic-secure-communication.html) | Simulated a CMOS current feedback operational amplifier, Chua’s oscillator and binary modulation in LTspice. |
+| [Wide-bandgap semiconductor characterisation](https://shivam-du.github.io/projects/03-wide-bandgap-semiconductors.html) | Analysed the optical and structural properties of semiconductor samples using photoluminescence, X-ray diffraction and Raman spectroscopy. |
 
-1. Transfer the provided APK to an Android 10 (API 29) or newer device.
-2. Open it in **Files** or your file manager. Android may request permission for that particular app to install unknown apps. Enable it only if you trust this APK, then install.
-3. Open **Shivam Portfolio** and allow the site to load with an internet connection.
-4. Turn the unknown-app installation permission back off after installation if it was enabled.
+## How the app works
 
-The debug build is for personal testing, not Play Store distribution. It is signed with a development key. A public release should use your own securely stored release signing key. An APK built later with a different key cannot update this installation directly; uninstall the old build first (app-local preferences will be lost).
+I keep the [website](https://github.com/shivam-du/shivam-du.github.io) and Android app in separate repositories. Android WebView loads the live site, so I can publish a new project or update my CV without rebuilding the APK. **An internet connection is required** to load the portfolio.
 
-## Open the project on Windows
+- **Navigation** — The bottom bar opens projects and certificates. Android Back follows browsing history, and the More menu includes sharing and browser shortcuts.
+- **Downloads** — Android DownloadManager saves the CV and other portfolio PDFs in the phone’s Downloads folder.
+- **Link handling** — Only HTTPS pages on `shivam-du.github.io` open inside the app. GitHub, LinkedIn and email links go to external apps.
+- **Recovery** — A failed page load offers a retry. If app startup fails, a recovery screen shows the failing step and a shortcut to the website.
 
-1. Install Android Studio: https://developer.android.com/studio
-2. Extract this ZIP to a permanent folder such as `D:\\Projects\\ShivamPortfolioApp`.
-3. Open Android Studio, select **Open**, and select the folder with `settings.gradle.kts`.
-4. Complete Gradle sync. Install **Android SDK Platform 35** and **Build-Tools 35.0.0** in SDK Manager if prompted. Select JDK 17 (or a compatible bundled JDK) as the Gradle JDK.
-5. Connect your phone with USB debugging enabled, or create an emulator, and click **Run**.
-6. To compile an APK, open Android Studio Terminal and run:
+## Build and test
 
-   ```powershell
-   .\gradlew.bat :app:assembleDebug
-   ```
+Open the repository root in Android Studio. Use JDK 17, Android SDK Platform 35 and Build Tools 35.0.0. The app supports Android 10 (API 29) and above.
 
-   The result is `app/build/outputs/apk/debug/app-debug.apk`.
-
-## Build and check from a terminal
-
-```bash
-./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
-```
-
-Gradle 8.9, Android Gradle Plugin 8.7.3, Kotlin 2.1.10, Android SDK 35. Minimum Android version: 10.
-
-## Source map
-
-| File | Purpose |
-|---|---|
-| `app/src/main/java/com/shivamdu/portfolio/MainActivity.kt` | Native UI, WebView, navigation, PDF downloads, external links, error handling |
-| `PortfolioLinks.kt` | Website URL, exact section links and origin-based routing |
-| `AndroidManifest.xml` | App identity, launcher, internet permission |
-| `app/src/main/res/` | App icon, colors, vectors, splash theme |
-| `app/build.gradle.kts` | Android SDK levels and application version |
-| `app/src/test/` | URL routing and navigation unit tests |
-| `.github/workflows/android.yml` | Optional GitHub Actions debug build and artifact |
-
-## Separate GitHub repository
-
-Create a new empty **shivam-portfolio-app** repository on GitHub, not the existing website repo. In PowerShell, open the extracted project directory:
+**Windows PowerShell**
 
 ```powershell
-git init
-git add .
-git commit -m "Initial Android portfolio app"
-git branch -M main
-git remote add origin https://github.com/shivam-du/shivam-portfolio-app.git
-git push -u origin main
+.\gradlew.bat lintDebug testDebugUnitTest assembleDebug
 ```
 
-The included GitHub Actions workflow builds a debug APK on pushes to main or by manual dispatch. Find the artifact in the completed Actions run. If the new repository already has initial files, clone it first and copy this project into the clone rather than forcing a push.
+**macOS or Linux**
 
-Do not add release signing keys, `local.properties`, or compiled build directories to Git.
+```bash
+bash gradlew lintDebug testDebugUnitTest assembleDebug
+```
 
-## Device test checklist
+The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
-- Launch on Android, check app icon/splash, status bar, and bottom navigation.
-- Open Projects and a case study; press Android Back.
-- Open Certificates and use the website's credential interactions.
-- Tap CV; confirm Android Downloads contains a readable PDF.
-- Check GitHub, LinkedIn, and Contact; external links should open the corresponding app/browser.
-- Check Share and refresh, existing website theme toggle and analytics consent.
-- Switch to airplane mode, refresh; the app should offer a retry if loading fails.
-- Rotate the device and check layout and restored navigation.
-- Confirm website content updates after refresh; the app has no separate portfolio content to maintain.
+[GitHub Actions](https://github.com/shivam-du/shivam-portfolio-app/actions/workflows/android.yml) runs the same checks on pushes to `main`. Open a successful run and download **Shivam-Portfolio-debug-APK** from **Artifacts** to try a test build. Debug builds signed with different keys cannot update each other in place.
 
-Internet is required for live content. The app does not guarantee offline viewing. The native navigation uses the existing site's current section IDs; if those are renamed in future website updates, update PortfolioLinks.kt accordingly.
+## Inside the code
 
-## Optional standalone Linux build
+| File | Responsibility |
+| --- | --- |
+| [MainActivity.kt](app/src/main/java/com/shivamdu/portfolio/MainActivity.kt) | Screen layout, WebView lifecycle, navigation, sharing and downloads |
+| [PortfolioLinks.kt](app/src/main/java/com/shivamdu/portfolio/PortfolioLinks.kt) | URL classification and active tab selection |
+| [PortfolioLinksTest.kt](app/src/test/java/com/shivamdu/portfolio/PortfolioLinksTest.kt) | Five tests for page routing, PDF downloads, external links, blocked URLs and tab selection |
 
-If Gradle dependency resolution is unavailable, the included `tools/build-with-sdk.sh`
-can build a debug APK directly with Android SDK build-tools 35.0.0, Android platform 35,
-the standalone Kotlin 2.1.10 compiler, a JDK (or an Eclipse ECJ compiler JAR with a Java runtime),
-and `zip`. Set `ANDROID_HOME` and `KOTLIN_HOME` and run the script. For Kotlin 2.1 metadata compatibility, set `R8_JAR` to Google's R8 8.7.18 JAR (which includes D8). No release keys are included.
+### Version 1.0.1
 
-The supplied debug APK was assembled with these official SDK and Kotlin tools rather than Gradle,
-because Gradle's remote plugin resolution failed in the build environment. The project includes
-the normal Gradle wrapper and build files for use with Android Studio. All five URL-routing unit
-tests passed. On-device UI, PDF-download behavior, and device installation still need a smoke test.
+The first build crashed on my Samsung Galaxy during startup. I moved system bar setup until after the activity had created its screen and added a recovery screen. I confirmed that the updated app launched successfully on the same phone.
